@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POLO HERITAGE - Luxury Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .font-sans {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('images/cover.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-position: top center;
+            }
+        }
+
+
+        .collection-card {
+            position: relative;
+            background: url('images/mens-collection.jpg') center/cover no-repeat;
+            border-radius: 0;
+            min-height: 450px;
+            /* 👈 Fix height */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .collection-card-women {
+            position: relative;
+            background: url('images/women-collection.jpg') center/cover no-repeat;
+            border-radius: 0;
+            min-height: 450px;
+            /* 👈 Same height for consistency */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .collection-card-assessories {
+            position: relative;
+            background: url('images/assessories.jpg') center/cover no-repeat;
+            border-radius: 0;
+            min-height: 450px;
+            /* 👈 Same height for consistency */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        /* Optional: add dark overlay for readability */
+        .collection-card::before,
+        .collection-card-women::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 0;
+        }
+
+        .collection-card h4,
+        .collection-card p,
+        .collection-card-women h4,
+        .collection-card-women p {
+            position: relative;
+            z-index: 1;
+            /* text above overlay */
+        }
+
+
+
+
+
+
+        .luxury-card {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid #f0f0f0;
+        }
+
+        .luxury-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border-color: #d4af37;
+        }
+
+        .cart-slide {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .cart-slide.open {
+            transform: translateX(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            transform: translateY(-2px);
+        }
+
+        .gold-accent {
+            color: #d4af37;
+        }
+
+        .bg-gold {
+            background-color: #d4af37;
+        }
+    </style>
+</head>
+
+<body class="bg-stone-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-40 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <h1 class="text-3xl font-serif font-bold text-stone-900 tracking-wide">POLO HERITAGE</h1>
+                </div>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex space-x-12">
+                    <a href="#allProducts"
+                        class="text-stone-700 hover:text-stone-900 font-medium tracking-wide uppercase text-sm">Men</a>
+                    <a href="#allProducts"
+                        class="text-stone-700 hover:text-stone-900 font-medium tracking-wide uppercase text-sm">Women</a>
+                    <a href="#collections"
+                        class="text-stone-700 hover:text-stone-900 font-medium tracking-wide uppercase text-sm">Collections</a>
+                    <a href="#allProducts"
+                        class="text-stone-700 hover:text-stone-900 font-medium tracking-wide uppercase text-sm">Products</a>
+                    <a href="#heritage"
+                        class="text-stone-700 hover:text-stone-900 font-medium tracking-wide uppercase text-sm">Heritage</a>
+                </div>
+
+                <!-- Icons + Mobile Hamburger -->
+                <div class="flex items-center space-x-6">
+                    <!-- Search -->
+                    <button class="text-stone-700 hover:text-stone-900">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Cart -->
+                    <button onclick="toggleCart()" class="relative text-stone-700 hover:text-stone-900">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l-1 12H6L5 9z"></path>
+                        </svg>
+                        <span id="cartCount"
+                            class="absolute -top-2 -right-2 bg-stone-900 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">0</span>
+                    </button>
+
+                    <!-- Hamburger (Mobile Only) -->
+                    <button class="md:hidden text-2xl" onclick="toggleMenu()">☰</button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu"
+                class="max-h-0 overflow-hidden transition-all duration-500 ease-in-out flex-col space-y-4 mt-4 md:hidden">
+                <a href="#allProducts"
+                    class="block text-stone-700 hover:text-stone-900 font-medium tracking-wide uppercase text-sm">Men</a>
+                <a href="#allProducts"
+                    class="block text-stone-700 hover:text-stone-900 font-medium tracking-wide uppercase text-sm">Women</a>
+                <a href="#collections"
+                    class="block text-stone-700 hover:text-stone-900 font-medium tracking-wide uppercase text-sm">Collections</a>
+                <a href="#allProducts"
+                    class="block text-stone-700 hover:text-stone-900 font-medium tracking-wide uppercase text-sm">Products</a>
+                <a href="#heritage"
+                    class="block text-stone-700 hover:text-stone-900 font-medium tracking-wide uppercase text-sm">Heritage</a>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white bg-stone-800 bg-cover bg-center bg-no-repeat bg-blend-overlay"
+        style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/cover.jpg');" id="heritage">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[500px] sm:h-[600px] flex items-center">
+            <div class="max-w-3xl">
+                <h2 class="text-4xl sm:text-6xl font-serif font-bold mb-6 sm:mb-8 leading-tight">
+                    Timeless Elegance<br class="hidden sm:block" />
+                    Redefined
+                </h2>
+                <p class="text-lg sm:text-xl mb-8 sm:mb-12 opacity-90 font-light leading-relaxed">
+                    Discover our heritage collection of premium fashion, crafted with uncompromising quality and
+                    sophisticated style.
+                </p>
+                <button onclick="document.getElementById('collections').scrollIntoView({behavior: 'smooth'})"
+                    class="btn-primary text-white px-8 sm:px-12 py-3 sm:py-4 font-medium tracking-wide uppercase text-sm">
+                    Explore Collection
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Featured Categories -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" id="collections">
+                <h3 class="text-4xl font-serif font-bold text-stone-900 mb-4">Our Collections</h3>
+                <p class="text-stone-600 text-lg font-light">Curated selections for the discerning individual</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="text-center group cursor-pointer">
+                    <div class="collection-card">
+                        <h4 class="text-2xl font-serif font-semibold">Men's Heritage</h4>
+                        <p class="mt-2 font-light">Classic sophistication</p>
+                    </div>
+
+                </div>
+                <div class="text-center group cursor-pointer">
+
+                    <div class="collection-card-women">
+                        <h4 class="text-2xl font-serif font-semibold">Women's Elegance</h4>
+                        <p class="mt-2 font-light">Refined femininity</p>
+                    </div>
+                </div>
+                <div class="text-center group cursor-pointer">
+                    <div class="collection-card-assessories">
+                        <h4 class="text-2xl font-serif font-semibold">Accessories</h4>
+                        <p class="mt-2 font-light">Luxury details</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="allProducts" id="women">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-serif font-bold text-stone-900 mb-4">Featured Pieces</h3>
+                <p class="text-stone-600 text-lg font-light">Handpicked selections from our latest collection</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="productGrid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cartSidebar"
+        class="fixed top-0 right-0 h-full w-96 bg-white shadow-2xl z-50 cart-slide border-l border-stone-200">
+        <div class="p-8 border-b border-stone-200">
+            <div class="flex justify-between items-center">
+                <h3 class="text-2xl font-serif font-semibold text-stone-900">Shopping Bag</h3>
+                <button onclick="toggleCart()" class="text-stone-500 hover:text-stone-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-8">
+            <p class="text-stone-500 text-center font-light">Your shopping bag is empty</p>
+        </div>
+        <div class="border-t border-stone-200 p-8">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-lg font-medium text-stone-900">Total</span>
+                <span id="cartTotal" class="text-2xl font-serif font-bold text-stone-900">$0.00</span>
+            </div>
+            <button class="w-full btn-primary text-white py-4 font-medium tracking-wide uppercase text-sm">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black bg-opacity-30 z-40 hidden" onclick="toggleCart()"></div>
+
+    <script>
+        // Luxury product data
+        const products = [
+            { id: 1, name: "Heritage Polo Shirt", price: 125.00, image: "images/polo-shirt.jpg", category: "Polo Collection", description: "Classic fit cotton polo" },
+            { id: 2, name: "Cashmere Sweater", price: 395.00, image: "images/sweater.jpg", category: "Knitwear", description: "Pure cashmere luxury" },
+            { id: 3, name: "Tailored Blazer", price: 695.00, image: "images/blazer.jpg", category: "Suiting", description: "Wool blend construction" },
+            { id: 4, name: "Leather Loafers", price: 450.00, image: "images/loafers.jpg", category: "Footwear", description: "Italian leather craftsmanship" },
+            { id: 5, name: "Silk Scarf", price: 195.00, image: "images/scarf.jpg", category: "Accessories", description: "Hand-rolled edges" },
+            { id: 6, name: "Merino Wool Coat", price: 895.00, image: "images/coat.jpg", category: "Outerwear", description: "Double-breasted design" },
+            { id: 7, name: "Leather Handbag", price: 750.00, image: "images/handbang.jpg", category: "Accessories", description: "Signature craftsmanship" },
+            { id: 8, name: "Cotton Chinos", price: 165.00, image: "images/cotton.jpg", category: "Trousers", description: "Tailored fit" }
+        ];
+
+        let cart = [];
+
+        // Render products with luxury styling
+        function renderProducts() {
+            const productGrid = document.getElementById('productGrid');
+            productGrid.innerHTML = products.map(product => {
+                const isImageFile = product.image.endsWith('.jpg') || product.image.endsWith('.png') || product.image.endsWith('.jpeg');
+
+                return `
+        <div class="bg-white luxury-card overflow-hidden">
+            ${isImageFile
+                        ? `<div class="h-72 w-full bg-center bg-cover" 
+                       style="background-image: url('${product.image}');"></div>`
+                        : `<div class="bg-stone-100 h-72 flex items-center justify-center text-6xl">${product.image}</div>`
+                    }
+
+            <div class="p-8">
+                <div class="text-xs text-stone-500 font-medium mb-2 uppercase tracking-wider">${product.category}</div>
+                <h4 class="text-xl font-serif font-semibold mb-2 text-stone-900">${product.name}</h4>
+                <p class="text-stone-600 text-sm mb-4 font-light">${product.description}</p>
+                <div class="flex justify-between items-center">
+                    <span class="text-2xl font-serif font-bold text-stone-900">$${product.price.toFixed(2)}</span>
+                    <button onclick="addToCart(${product.id})" 
+                            class="bg-stone-900 text-white px-6 py-2 text-sm font-medium tracking-wide uppercase hover:bg-stone-800 transition duration-300">
+                        Add to Bag
+                    </button>
+                </div>
+            </div>
+        </div>
+        `;
+            }).join('');
+        }
+
+
+        // Add to cart function
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartUI();
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        // Update quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-stone-500 text-center font-light">Your shopping bag is empty</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-start justify-between py-6 border-b border-stone-100 last:border-b-0">
+                        <div class="flex items-start space-x-4">
+                            <div class="text-3xl">${item.image}</div>
+                            <div>
+                                <h4 class="font-medium text-stone-900 mb-1">${item.name}</h4>
+                                <p class="text-sm text-stone-500 mb-2">${item.category}</p>
+                                <p class="text-lg font-serif font-semibold text-stone-900">$${item.price.toFixed(2)}</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end space-y-2">
+                            <div class="flex items-center space-x-3">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-8 h-8 border border-stone-300 flex items-center justify-center hover:bg-stone-100 text-sm">−</button>
+                                <span class="w-8 text-center font-medium">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-8 h-8 border border-stone-300 flex items-center justify-center hover:bg-stone-100 text-sm">+</button>
+                            </div>
+                            <button onclick="removeFromCart(${item.id})" class="text-stone-400 hover:text-stone-600 text-sm">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleMenu() {
+            var menu = document.getElementById("mobileMenu");
+            if (menu.classList.contains("max-h-0")) {
+                menu.classList.remove("max-h-0");
+                menu.classList.add("max-h-96"); // enough height for links
+            } else {
+                menu.classList.remove("max-h-96");
+                menu.classList.add("max-h-0");
+            }
+        }
+
+        // Toggle cart sidebar
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function () {
+            renderProducts();
+        });
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'97c8034c972d03e8',t:'MTc1NzQzNDgyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
